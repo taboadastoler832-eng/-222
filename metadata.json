@@ -1,0 +1,6 @@
+{
+  "name": "MG UK Executive Command Center",
+  "description": "An executive-level sales, market share, and public relations dashboard styled in a clean, modern light theme using the official MG colour palette. Features high-frequency real-time updates, custom micro-animations, and immersive depth drill-down analytics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

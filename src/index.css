@@ -1,0 +1,63 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  
+  --color-mg-smoke: #F7F3EF;
+  --color-mg-red: #FD2F33;
+  --color-mg-burgundy: #A00022;
+  --color-mg-aubergine: #28001E;
+  --color-mg-white: #FFFFFF;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-mg-smoke);
+    color: var(--color-mg-aubergine);
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+}
+
+/* Custom fade scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #E5DCD2;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #C4B29E;
+}
+
+/* Keyframes for data-flash animation */
+@keyframes dataFlash {
+  0% {
+    background-color: rgba(253, 47, 51, 0.25);
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+
+.animate-data-flash {
+  animation: dataFlash 1s ease-out;
+}
+
+/* Glow effects */
+.glow-red {
+  box-shadow: 0 0 15px rgba(253, 47, 51, 0.15);
+}
+
+.glow-burgundy {
+  box-shadow: 0 0 15px rgba(106, 0, 34, 0.15);
+}
+
