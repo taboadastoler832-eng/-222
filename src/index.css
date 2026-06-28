@@ -6,20 +6,44 @@
   --font-display: "Space Grotesk", sans-serif;
   --font-mono: "JetBrains Mono", monospace;
   
-  --color-mg-smoke: #F7F3EF;
-  --color-mg-red: #FD2F33;
-  --color-mg-burgundy: #A00022;
-  --color-mg-aubergine: #28001E;
+  --color-mg-smoke: #FAF8F5; /* Warm premium Alabaster base */
+  --color-mg-red: #FD2F33; /* Crimson Accent */
+  --color-mg-burgundy: #B30E26;
+  --color-mg-aubergine: #1E071A; /* Deep plum/charcoal body */
   --color-mg-white: #FFFFFF;
 }
 
 @layer base {
   body {
     background-color: var(--color-mg-smoke);
+    background-image: radial-gradient(at 0% 0%, rgba(253, 47, 51, 0.02) 0px, transparent 50%),
+                      radial-gradient(at 100% 100%, rgba(215, 200, 185, 0.15) 0px, transparent 50%);
     color: var(--color-mg-aubergine);
     font-family: var(--font-sans);
     overflow-x: hidden;
   }
+}
+
+/* Custom premium diffused shadows matching reference image */
+.soft-clay-shadow {
+  box-shadow: 0 16px 48px -10px rgba(189, 172, 155, 0.28), 
+              0 4px 12px -2px rgba(189, 172, 155, 0.12),
+              inset 0 1px 1px rgba(255, 255, 255, 0.85);
+}
+
+.soft-clay-shadow-hover {
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.soft-clay-shadow-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 24px 60px -8px rgba(189, 172, 155, 0.4), 
+              0 8px 20px -4px rgba(189, 172, 155, 0.18),
+              inset 0 1px 2px rgba(255, 255, 255, 0.95);
+}
+
+.soft-red-glow {
+  box-shadow: 0 16px 40px -6px rgba(253, 47, 51, 0.25),
+              0 4px 12px -2px rgba(253, 47, 51, 0.15);
 }
 
 /* Custom fade scrollbar */
@@ -31,8 +55,8 @@
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: #E5DCD2;
-  border-radius: 4px;
+  background: #EBE4DC;
+  border-radius: 99px;
 }
 ::-webkit-scrollbar-thumb:hover {
   background: #C4B29E;
@@ -41,23 +65,24 @@
 /* Keyframes for data-flash animation */
 @keyframes dataFlash {
   0% {
-    background-color: rgba(253, 47, 51, 0.25);
+    background-color: rgba(253, 47, 51, 0.12);
+    box-shadow: 0 0 25px rgba(253, 47, 51, 0.2);
   }
   100% {
-    background-color: transparent;
+    background-color: white;
   }
 }
 
 .animate-data-flash {
-  animation: dataFlash 1s ease-out;
+  animation: dataFlash 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 /* Glow effects */
 .glow-red {
-  box-shadow: 0 0 15px rgba(253, 47, 51, 0.15);
+  box-shadow: 0 0 15px rgba(253, 47, 51, 0.12);
 }
 
 .glow-burgundy {
-  box-shadow: 0 0 15px rgba(106, 0, 34, 0.15);
+  box-shadow: 0 0 15px rgba(179, 14, 38, 0.1);
 }
 

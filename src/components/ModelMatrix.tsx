@@ -62,24 +62,24 @@ export default function ModelMatrix({ models, onRowClick, selectedModelId }: Mod
   );
 
   return (
-    <div className="bg-mg-white rounded-2xl border border-[#EBE4DC] p-4 shadow-xs flex flex-col h-full justify-between">
+    <div className="bg-white rounded-3xl p-5 soft-clay-shadow soft-clay-shadow-hover flex flex-col h-full justify-between border border-[#EBE4DC]/40">
       {/* Table Header */}
-      <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-2 border-b border-[#F5EFE9] pb-3.5 mb-3">
-        <div className="flex items-center gap-2">
-          <div className="w-8 h-8 rounded-lg bg-mg-burgundy/5 flex items-center justify-center">
-            <Activity className="w-4.5 h-4.5 text-mg-burgundy" />
+      <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-2 border-b border-[#F6F2EC] pb-3.5 mb-3">
+        <div className="flex items-center gap-2.5">
+          <div className="w-8 h-8 rounded-full bg-mg-burgundy/5 flex items-center justify-center border border-mg-burgundy/10 shadow-2xs">
+            <Activity className="w-4 h-4 text-[#B30E26]" />
           </div>
           <div>
-            <h3 className="font-display font-bold text-sm text-mg-aubergine tracking-tight">
+            <h3 className="font-display font-extrabold text-sm text-mg-aubergine tracking-tight">
               核心车型表现矩阵 (YTD)
             </h3>
-            <p className="text-[10px] text-[#C4B29E] font-mono leading-none">
+            <p className="text-[9px] text-[#8C7A87]/70 font-mono leading-none mt-0.5">
               Core Model Performance Matrix
             </p>
           </div>
         </div>
-        <div className="flex items-center gap-2 text-[10px] font-semibold text-[#8C7A87]">
-          <span className="flex items-center gap-1 bg-mg-red/5 text-mg-red px-2 py-0.5 rounded-full border border-mg-red/10">
+        <div className="flex items-center gap-2 text-[9px] font-bold text-[#8C7A87]">
+          <span className="flex items-center gap-1.5 bg-mg-red/5 text-mg-red px-3 py-1 rounded-full border border-mg-red/10 shadow-3xs animate-pulse">
             💡 点击行触发深度钻取穿透分析
           </span>
         </div>

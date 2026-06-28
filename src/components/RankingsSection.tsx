@@ -32,23 +32,23 @@ export default function RankingsSection({
   };
 
   return (
-    <div className="bg-mg-white rounded-2xl border border-[#EBE4DC] p-4 shadow-xs flex flex-col h-full justify-between">
+    <div className="bg-white rounded-3xl p-5 soft-clay-shadow soft-clay-shadow-hover flex flex-col h-full justify-between border border-[#EBE4DC]/40">
       {/* Block Title Header */}
-      <div className="flex items-center justify-between border-b border-[#F5EFE9] pb-3.5 mb-3.5">
-        <div className="flex items-center gap-2">
-          <div className="w-8 h-8 rounded-lg bg-mg-red/5 flex items-center justify-center">
-            <Trophy className="w-4.5 h-4.5 text-mg-red" />
+      <div className="flex items-center justify-between border-b border-[#F6F2EC] pb-3.5 mb-3.5">
+        <div className="flex items-center gap-2.5">
+          <div className="w-8 h-8 rounded-full bg-mg-red/5 flex items-center justify-center shadow-2xs border border-mg-red/10">
+            <Trophy className="w-4 h-4 text-mg-red" />
           </div>
           <div>
-            <h3 className="font-display font-bold text-sm text-mg-aubergine tracking-tight">
+            <h3 className="font-display font-extrabold text-sm text-mg-aubergine tracking-tight">
               销售排名总览 (YTD)
             </h3>
-            <p className="text-[10px] text-[#C4B29E] font-mono leading-none">
+            <p className="text-[9px] text-[#8C7A87]/70 font-mono leading-none mt-0.5">
               Sales Ranking Overview
             </p>
           </div>
         </div>
-        <span className="text-[10px] font-mono font-medium bg-mg-smoke text-mg-aubergine px-2 py-0.5 rounded border border-[#EBE4DC]">
+        <span className="text-[9px] font-mono font-bold bg-[#F6F2EC] text-[#8C7A87] px-2.5 py-1 rounded-full border border-[#EBE4DC]/60">
           * 按销量排行 | TOP 5 车型
         </span>
       </div>

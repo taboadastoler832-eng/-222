@@ -12,6 +12,7 @@ interface DrillDownDrawerProps {
 
 export default function DrillDownDrawer({ isOpen, onClose, data, performance }: DrillDownDrawerProps) {
   const [activeTab, setActiveTab] = useState<'regional' | 'customer' | 'trend' | 'elasticity'>('regional');
+  const [exportSuccess, setExportSuccess] = useState<string | null>(null);
   
   // State for Price Elasticity Simulator
   const [simulatedPriceChange, setSimulatedPriceChange] = useState<number>(0);
@@ -484,21 +485,41 @@ export default function DrillDownDrawer({ isOpen, onClose, data, performance }: 
             </div>
 
             {/* Action Buttons inside Drawer */}
-            <div className="border-t border-[#F5EFE9] pt-4 mt-6 flex gap-3">
-              <button
-                onClick={onClose}
-                className="flex-1 bg-mg-smoke hover:bg-[#EBE4DC] text-mg-aubergine py-2 rounded-lg text-xs font-bold transition-colors cursor-pointer text-center"
-              >
-                关闭面板
-              </button>
-              <button
-                onClick={() => {
-                  alert(`已成功将【${performance.model}】的仿真决策及数据简报导出至 PDF 并在您的经营办公大盘留档备案。`);
-                }}
-                className="flex-1 bg-mg-aubergine hover:bg-mg-red text-mg-white py-2 rounded-lg text-xs font-bold transition-all cursor-pointer text-center"
-              >
-                导出分析简报
-              </button>
+            <div className="border-t border-[#F5EFE9] pt-4 mt-6 space-y-3">
+              <AnimatePresence>
+                {exportSuccess && (
+                  <motion.div
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -10 }}
+                    className="p-3 bg-emerald-500/10 border border-emerald-500/20 rounded-xl flex items-center gap-2 text-xs text-emerald-800 font-bold"
+                  >
+                    <CheckCircle2 className="w-4 h-4 text-emerald-600 flex-shrink-0 animate-bounce" />
+                    <span>{exportSuccess}</span>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+
+              <div className="flex gap-3">
+                <button
+                  onClick={() => {
+                    setExportSuccess(null);
+                    onClose();
+                  }}
+                  className="flex-1 bg-[#F6F2EC] hover:bg-[#EBE4DC] text-mg-aubergine py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer text-center border border-[#EBE4DC]/60"
+                >
+                  关闭面板
+                </button>
+                <button
+                  onClick={() => {
+                    setExportSuccess(`已成功将【${performance.model}】的仿真决策及数据简报导出至 PDF 并在您的经营办公大盘留档备案。`);
+                    setTimeout(() => setExportSuccess(null), 6000);
+                  }}
+                  className="flex-1 bg-[#FD2F33] hover:bg-[#E51B20] hover:shadow-[0_4px_16px_rgba(253,47,51,0.3)] text-white py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer text-center"
+                >
+                  导出分析简报
+                </button>
+              </div>
             </div>
           </motion.div>
         </>

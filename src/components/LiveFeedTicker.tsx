@@ -62,16 +62,16 @@ export default function LiveFeedTicker({ feeds }: LiveFeedTickerProps) {
   );
 
   return (
-    <div className="bg-mg-white border-y border-[#EBE4DC] px-6 py-2.5 shadow-2xs flex items-center gap-3 select-none overflow-hidden h-[45px]">
+    <div className="bg-[#FAF8F5]/90 backdrop-blur-md border-y border-[#F0EAE1] px-6 py-2 shadow-[inset_0_1px_2px_rgba(255,255,255,0.8),0_1px_4px_rgba(215,200,185,0.05)] flex items-center gap-3 select-none overflow-hidden h-[45px]">
       {/* Live label prefix */}
       <div className="flex items-center gap-1.5 flex-shrink-0">
         <span className="relative flex h-2 w-2">
           <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-mg-red opacity-75"></span>
           <span className="relative inline-flex rounded-full h-2 w-2 bg-mg-red"></span>
         </span>
-        <span className="font-display font-extrabold text-xs text-mg-red tracking-tight flex items-center gap-1">
+        <span className="font-display font-black text-xs text-mg-red tracking-tight flex items-center gap-1">
           <Sparkles className="w-3.5 h-3.5 text-mg-red" />
-          实时流涌入:
+          实时智数流:
         </span>
       </div>
 
@@ -89,21 +89,21 @@ export default function LiveFeedTicker({ feeds }: LiveFeedTickerProps) {
                   animate={{ opacity: 1 - index * 0.18, x: 0, scale: 1 }}
                   exit={{ opacity: 0, x: -50, scale: 0.95 }}
                   transition={{ type: 'spring', damping: 15, stiffness: 120 }}
-                  className={`flex items-center gap-1.5 px-2.5 py-1 rounded-full border bg-[#FDFCFB] ${meta.border} flex-shrink-0 text-[10px]`}
+                  className={`flex items-center gap-2 px-3 py-1 rounded-full border bg-white/95 ${meta.border} flex-shrink-0 text-[10px] shadow-[0_2px_10px_rgba(189,172,155,0.06)]`}
                 >
                   {/* Timestamp */}
-                  <span className="font-mono text-gray-400">{feed.timestamp}</span>
+                  <span className="font-mono text-[#8C7A87]/70 font-semibold">{feed.timestamp}</span>
 
                   {/* Icon and Category Label */}
-                  <div className={`w-4 h-4 rounded-full ${meta.bg} flex items-center justify-center scale-90`}>
+                  <div className={`w-4 h-4 rounded-full ${meta.bg} flex items-center justify-center scale-90 shadow-sm`}>
                     {meta.icon}
                   </div>
-                  <span className={`font-bold ${meta.text}`}>{meta.label}</span>
+                  <span className={`font-extrabold ${meta.text}`}>{meta.label}</span>
 
-                  <span className="text-[#C4B29E]">|</span>
+                  <span className="text-[#EBE4DC]">|</span>
 
                   {/* Body text */}
-                  <span className="font-medium text-mg-aubergine max-w-[280px] truncate">
+                  <span className="font-semibold text-mg-aubergine max-w-[280px] truncate">
                     {feed.message}
                   </span>
                 </motion.div>
@@ -114,7 +114,7 @@ export default function LiveFeedTicker({ feeds }: LiveFeedTickerProps) {
       </div>
 
       {/* System connection hint */}
-      <div className="hidden md:flex items-center gap-1 text-[9px] text-gray-400 font-semibold flex-shrink-0">
+      <div className="hidden md:flex items-center gap-1 text-[9px] text-[#8C7A87]/60 font-bold flex-shrink-0">
         <span>全英展厅 CRM 数据中心已联动</span>
       </div>
     </div>

@@ -20,7 +20,8 @@ import Header from './components/Header';
 import KPISection from './components/KPISection';
 import RankingsSection from './components/RankingsSection';
 import ModelMatrix from './components/ModelMatrix';
-import BottomSection from './components/BottomSection';
+import FunnelSection from './components/FunnelSection';
+import PRSection from './components/PRSection';
 import DrillDownDrawer from './components/DrillDownDrawer';
 import LiveFeedTicker from './components/LiveFeedTicker';
 import { motion, AnimatePresence } from 'motion/react';
@@ -269,10 +270,10 @@ export default function App() {
           flashingCards={flashingCards}
         />
 
-        {/* ROW B: RANKINGS & PERFORMANCE TABLE (TWO FLUID CONTAINERS) */}
+        {/* ROW B: RANKINGS & FUNNEL TABLE (TWO FLUID CONTAINERS) */}
         <div className="grid grid-cols-1 xl:grid-cols-12 gap-5 px-6">
-          {/* Column 1: Sales Rankings List (takes 5 grid cols) */}
-          <div className="xl:col-span-5 h-[410px]">
+          {/* Column 1: Sales Rankings List (takes 8 grid cols - wider) */}
+          <div className="xl:col-span-8 h-[450px]">
             <RankingsSection
               brandRankings={brandRankings}
               mgRankings={mgRankings}
@@ -280,25 +281,36 @@ export default function App() {
             />
           </div>
 
-          {/* Column 2: Core Model Performance Matrix (takes 7 grid cols) */}
-          <div className="xl:col-span-7 h-[410px]">
+          {/* Column 2: Market-to-Sales Funnel (takes 4 grid cols - narrowed) */}
+          <div className="xl:col-span-4 h-[450px]">
+            <FunnelSection
+              funnelStages={funnelStages}
+              overallConversion="2.28%"
+              overallConversionTrend="+0.54% ↑"
+              orderGap={422}
+            />
+          </div>
+        </div>
+
+        {/* ROW C: PERFORMANCE MATRIX & PR MONITORING */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 px-6">
+          {/* Column 1: Core Model Performance Matrix (takes 7 grid cols) */}
+          <div className="lg:col-span-7 h-[450px]">
             <ModelMatrix
               models={modelPerformances}
               onRowClick={handleRowClick}
               selectedModelId={selectedModelId}
             />
           </div>
-        </div>
 
-        {/* ROW C: MARKETING FUNNEL &舆情警报 (FUNNEL + SENTIMENT) */}
-        <BottomSection
-          funnelStages={funnelStages}
-          prItems={prItems}
-          overallConversion="2.28%"
-          overallConversionTrend="+0.54% ↑"
-          orderGap={422}
-          onPrItemClick={handlePrItemClick}
-        />
+          {/* Column 2: PR & Public Sentiment (takes 5 grid cols) */}
+          <div className="lg:col-span-5 h-[450px]">
+            <PRSection
+              prItems={prItems}
+              onPrItemClick={handlePrItemClick}
+            />
+          </div>
+        </div>
 
       </main>
 
